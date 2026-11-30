@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  GlutConfig.props - tells Visual Studio where OpenGLUT / freeglut lives.
+  EDIT ONLY THE TWO LINES MARKED "EDIT ME" (or leave them if you use vcpkg - see README.md).
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="UserMacros">
+    <!-- EDIT ME: folder that contains include\GL\*.h and lib\ (for example C:\freeglut) -->
+    <GlutDir Condition="'$(GlutDir)'==''">C:\freeglut</GlutDir>
+    <!-- EDIT ME: import library name. freeglut.lib for freeglut, openglut.lib for OpenGLUT -->
+    <GlutLibName Condition="'$(GlutLibName)'==''">freeglut.lib</GlutLibName>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GlutIncludeDir>$(GlutDir)\include</GlutIncludeDir>
+    <GlutLibDir Condition="'$(Platform)'=='x64'">$(GlutDir)\lib\x64</GlutLibDir>
+    <GlutLibDir Condition="'$(Platform)'=='Win32'">$(GlutDir)\lib</GlutLibDir>
+    <GlutDllDir Condition="'$(Platform)'=='x64'">$(GlutDir)\bin\x64</GlutDllDir>
+    <GlutDllDir Condition="'$(Platform)'=='Win32'">$(GlutDir)\bin</GlutDllDir>
+  </PropertyGroup>
+</Project>
