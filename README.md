@@ -1,92 +1,210 @@
-# World Wonders – C++ OpenGLUT Project
+# 🌍 World Wonders – Interactive 2D Travel Application
 
-An interactive 2D OpenGL/GLUT travel app. Start at an **airport**, pick one of five destinations
-(**China – Great Wall, India – Taj Mahal, Jordan – Petra, Italy – Colosseum, Peru – Machu Picchu**),
-explore an animated scene, and return to the airport.
+An interactive **2D travel exploration application** developed using **C++, OpenGL, and GLUT**. The application takes users on a virtual journey from an airport to five iconic destinations around the world, featuring animated landmarks, interactive navigation, and scenic environments.
 
-## 1. Build and run (Visual Studio 2022, Windows)
+Explore historical wonders, experience animated environments, and travel between destinations through a simple and interactive interface.
 
-### Option A – vcpkg (easiest)
-1. Install vcpkg, then in a terminal: `vcpkg install freeglut:x64-windows` and `vcpkg integrate install`.
-2. Open `WorldWonders.sln`, choose **Debug | x64**, press **Ctrl+F5**.
-   (Leave `GlutConfig.props` alone – vcpkg supplies headers, libs and the DLL.)
+## ✨ Project Overview
 
-### Option B – prebuilt freeglut / OpenGLUT folder (lab computers)
-1. Unzip the library, e.g. to `C:\freeglut` so that `C:\freeglut\include\GL\*.h` and
-   `C:\freeglut\lib\x64\freeglut.lib` exist (32-bit: `C:\freeglut\lib\freeglut.lib`).
-2. Open `GlutConfig.props` and edit the two `EDIT ME` lines:
-   * `GlutDir`     → your library folder
-   * `GlutLibName` → `freeglut.lib` or `openglut.lib`
-3. Build and run. The post-build step copies `freeglut.dll` / `openglut.dll` next to the .exe if found
-   in `<GlutDir>\bin\x64` (or `<GlutDir>\bin` for Win32). Otherwise copy the DLL there yourself.
+**World Wonders** is a standalone desktop application that simulates a virtual travel experience. Users begin their journey at an airport, select one of five international destinations, explore its famous landmark through an animated 2D environment, and return to the airport whenever they want.
 
-`Common.h` automatically includes `<GL/openglut.h>`, `<GL/freeglut.h>` or `<GL/glut.h>`, whichever exists.
+This is an **individual software development project**, designed and developed independently.
 
-### Option C – CMake
-`File > Open > Folder…` on this directory (uses `CMakeLists.txt`, `find_package(GLUT)`), or
-`cmake -B build -DCMAKE_TOOLCHAIN_FILE=<vcpkg>/scripts/buildsystems/vcpkg.cmake && cmake --build build`.
+## 🏛️ Featured Destinations
 
-If Visual Studio offers to *retarget* the solution (older/newer toolset than v143), accept.
+| Country | Landmark | Interactive Scene |
+|---|---|---|
+| 🇨🇳 China | Great Wall of China | Stepped walls, towers, hills, and waving flags |
+| 🇮🇳 India | Taj Mahal | Domes, minarets, fountains, pool ripples, and reflections |
+| 🇯🇴 Jordan | Petra Treasury | Red canyon, shifting sunlight, and animated camel |
+| 🇮🇹 Italy | Colosseum | Three-tier architecture, moving sun, and waving flag |
+| 🇵🇪 Peru | Machu Picchu | Mountain terraces, temples, houses, and walking llama |
 
-## 2. Controls (same in every scene)
+## ✈️ Airport Environment
+
+The airport acts as the application's main navigation hub.
+
+Features include:
+- Airport terminal and control tower.
+- Runway and animated aircraft.
+- Departure board with animated boarding status.
+- Rotating globe.
+- Moving clouds and airplanes.
+- Five interactive destination buttons.
+- Hover-based button highlighting.
+
+## 🎬 Animation Features
+
+Each destination has its own animation system.
+
+- **Airport:** Taxiing aircraft, flying planes, drifting clouds, rotating globe, and animated departure board.
+- **China:** Drifting clouds and waving flags.
+- **India:** Pool ripples, sparkles, fountain jets, and reflection effects.
+- **Jordan:** Dynamic sunlight, cliff shadows, and walking camel with rider.
+- **Italy:** Moving sun, drifting clouds, and waving flag.
+- **Peru:** Moving clouds, atmospheric mist, and walking llama.
+
+## 🎮 Controls
+
 | Input | Action |
 |---|---|
-| Click a destination button | Open that country (airport) |
-| Click **Back to Airport** | Return to the airport |
-| 1 – 5 | China, India, Jordan, Italy, Peru |
-| A / a | Back to airport |
-| Space | Pause / resume animation |
-| + / – | Zoom in / out (destination scenes) |
-| Arrow keys | Pan the view (only has an effect when zoomed in) |
-| Esc | Exit |
+| Mouse Click | Select a destination |
+| 1 | Travel to China |
+| 2 | Travel to India |
+| 3 | Travel to Jordan |
+| 4 | Travel to Italy |
+| 5 | Travel to Peru |
+| A / a | Return to Airport |
+| Space | Pause / Resume animation |
+| + / - | Zoom In / Zoom Out |
+| Arrow Keys | Pan the destination view |
+| Esc | Exit application |
 
-## 3. Scenes and animations
-| Scene | Landmark | Animation |
-|---|---|---|
-| Airport | Terminal, tower, runway, planes, departure board, globe, 5 buttons | Taxiing plane, sky plane, clouds, rotating globe, "BOARDING" flips on the board |
-| China | Stepped wall over hills, towers, crenellations | Drifting clouds, waving flags |
-| India | Dome, 4 minarets, iwan, chhatris, platform | Pool ripples, sparkles, fountain jets, reflection wobble |
-| Jordan | Treasury façade in red canyon | Shifting sunlight tint and cliff shadow, camel + rider walking |
-| Italy | Colosseum (3 arch tiers, collapsed left side) | Sun crossing sky, clouds, waving flag |
-| Peru | Terraces, houses, temple, Huayna Picchu | Drifting clouds and mist, llama walking |
+## 🛠️ Technologies Used
 
-## 4. Code structure
+- **Programming Language:** C++
+- **Graphics Library:** OpenGL
+- **Windowing and Input:** GLUT / FreeGLUT / OpenGLUT
+- **IDE:** Microsoft Visual Studio 2022
+- **Build System:** Visual Studio / CMake
+- **Package Manager:** vcpkg (optional)
+
+## 📂 Project Structure
+
+```text
+WorldWonders/
+│
+├── main.cpp
+├── Common.h
+├── Common.cpp
+│
+├── SceneManager.h
+├── SceneManager.cpp
+│
+├── Input.h
+├── Input.cpp
+│
+├── Airport.h
+├── Airport.cpp
+│
+├── China.h
+├── China.cpp
+│
+├── India.h
+├── India.cpp
+│
+├── Jordan.h
+├── Jordan.cpp
+│
+├── Italy.h
+├── Italy.cpp
+│
+├── Peru.h
+├── Peru.cpp
+│
+├── WorldWonders.sln
+├── CMakeLists.txt
+├── GlutConfig.props
+│
+└── README.md
 ```
-main.cpp          GLUT setup, callbacks, shared 16 ms timer (measures elapsed ms)
-SceneManager.*    currentScene, animationPaused, setScene(), zoom/pan, overlay, fade-in
-Input.*           mouse (window -> 800x600 conversion), keyboard, special keys
-Common.*          drawing helpers (shapes, arches, hills, clouds, flags, text, buttons)
-Airport.*         airport screen + airportButtonAt() hit-testing
-China/India/Jordan/Italy/Peru .h/.cpp   drawX() and updateX(int ms)
+
+## ⚙️ Installation and Setup
+
+### Requirements
+
+- Windows 10/11
+- Visual Studio 2022
+- C++ development workload
+- OpenGL-compatible graphics environment
+- FreeGLUT or OpenGLUT
+
+### Option 1: Using vcpkg
+
+1. Install [vcpkg](https://github.com/microsoft/vcpkg).
+2. Open the terminal and execute:
+
+```bash
+vcpkg install freeglut:x64-windows
+vcpkg integrate install
 ```
-* Drawing coordinates are **800 × 600**, origin bottom-left; mouse y is flipped and scaled before hit-testing,
-  so buttons stay clickable when the window is resized.
-* `display()` clears, calls `drawCurrentScene()`, swaps buffers. The timer calls `updateCurrentScene(dt)` and redraws.
-  `dt` is in milliseconds, so animation speed is frame-rate independent.
-* Each scene keeps its own animation variables in an anonymous namespace; shared globals are defined once in `SceneManager.cpp`.
 
-## 5. Team responsibilities
-| Member | Files |
-|---|---|
-| 1 – Integration | `main.cpp`, `SceneManager.*`, `Input.*`, project files, final build |
-| 2 – Airport | `Airport.*` |
-| 3 – China + India | `China.*`, `India.*` |
-| 4 – Jordan + Italy | `Jordan.*`, `Italy.*` |
-| 5 – Peru + QA | `Peru.*`, `Common.*` consistency, test checklist, README |
+3. Clone the repository:
 
-(Fill in each member's name and unfinished items here before submission.)
+```bash
+git clone https://github.com/Zihad-098/WorldWonders.git
+```
 
-## 6. Regression test checklist
-- [ ] Airport shows 5 labelled buttons; hover highlights them; each opens the matching scene
-- [ ] Back to Airport works in all 5 scenes
-- [ ] Keys 1–5 open the right scene from any scene; A returns to the airport
-- [ ] Each scene animates; Space pauses and resumes (PAUSED badge appears)
-- [ ] +/– zoom and arrow panning work and never show empty edges
-- [ ] Resize the window; buttons still respond correctly
-- [ ] Esc exits cleanly; Debug and Release both build from clean
+4. Open `WorldWonders.sln` in Visual Studio 2022.
+5. Select **Debug | x64**.
+6. Build and run using `Ctrl + F5`.
 
-## 7. Troubleshooting
-* **Cannot open include file `GL/freeglut.h`** → `GlutDir` is wrong in `GlutConfig.props`.
-* **LNK1104 cannot open `freeglut.lib`** → wrong `GlutLibName`, or 32/64-bit mismatch (match the platform dropdown to the library folder).
-* **Program starts then "freeglut.dll was not found"** → copy the DLL beside the .exe or add its folder to PATH.
-* **Black window, nothing moves** → make sure you are running the project that was just built (Debug|x64 vs Win32).
+### Option 2: Using Prebuilt FreeGLUT
+
+1. Download and extract FreeGLUT.
+2. Configure `GlutConfig.props` with the correct library directory.
+3. Set the appropriate library name.
+4. Ensure the required DLL is available beside the executable.
+5. Build and run the project.
+
+### Option 3: Using CMake
+
+```bash
+cmake -B build -DCMAKE_TOOLCHAIN_FILE=<vcpkg-path>/scripts/buildsystems/vcpkg.cmake
+
+cmake --build build --config Release
+```
+
+## 🧠 Technical Highlights
+
+This project incorporates several graphics programming concepts:
+
+- 2D geometric modelling and object composition.
+- Scene management and modular programming.
+- Keyboard and mouse event handling.
+- Interactive navigation and hit detection.
+- Animation using time-based updates.
+- Zooming and panning transformations.
+- Dynamic environmental effects.
+- Reusable drawing utilities.
+- Window resizing and coordinate conversion.
+
+### Animation Architecture
+
+The application uses a shared timer callback with a 16 ms update interval. Animation updates use elapsed time in milliseconds to maintain consistent movement independently of frame rate.
+
+### Scene Management
+
+A centralized scene manager controls:
+- Current destination.
+- Scene transitions.
+- Animation pause and resume.
+- Zoom and pan.
+- Scene overlays and fade-in effects.
+
+## 👨‍💻 Developer
+
+**Zihad Hossen**
+
+- GitHub: [@Zihad-098](https://github.com/Zihad-098)
+- LinkedIn: [Zihad Hossen](https://www.linkedin.com/in/zihad-hossen-ai/)
+
+**Project Type:** Individual Project  
+**Domain:** Computer Graphics | Software Development  
+**Language:** C++
+
+## 🚀 Future Improvements
+
+- Add more international landmarks.
+- Introduce richer environmental animations.
+- Improve visual effects and scene transitions.
+- Add interactive information panels for historical landmarks.
+- Enhance the airport experience with additional travel interactions.
+
+## 📜 License
+
+This project is developed for educational and portfolio purposes. All rights and usage permissions should be determined by the repository owner.
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
